@@ -9,9 +9,9 @@ import { Github, Linkedin, Mail, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const socialLinks = [
-  { href: "https://github.com", icon: Github, label: "GitHub", handle: "@developer" },
-  { href: "https://linkedin.com", icon: Linkedin, label: "LinkedIn", handle: "/in/developer" },
-  { href: "mailto:hello@developer.dev", icon: Mail, label: "Email", handle: "hello@developer.dev" },
+  { href: "https://github.com/boubaboubaa", icon: Github, label: "GitHub", handle: "@boubaboubaa" },
+  { href: "https://linkedin.com/in/boubacar-guisse/", icon: Linkedin, label: "LinkedIn", handle: "Boubacar GUISSE" },
+  { href: "mailto:bouba.guisse04@gmail.com", icon: Mail, label: "Email", handle: "bouba.guisse04@gmail.com" },
 ];
 
 export default function Contact() {
@@ -44,15 +44,14 @@ export default function Contact() {
               Contact
             </h1>
             <p className="text-muted-foreground leading-relaxed">
-              Have a project in mind or want to discuss opportunities? 
-              I'm always open to interesting conversations and collaborations.
+              Une opportunité d'alternance, une question ou envie d'échanger ? N'hésitez pas à m'écrire.
             </p>
           </div>
 
           <div className="grid gap-16 lg:grid-cols-2">
             {/* Contact Form */}
             <div>
-              <CodeDivider label="Send a Message" />
+              <CodeDivider label="Me contacter" />
               
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="space-y-2">
@@ -62,7 +61,7 @@ export default function Contact() {
                   <Input
                     id="name"
                     name="name"
-                    placeholder="Your name"
+                    placeholder="Votre Prénom" 
                     required
                     className="bg-card border-border font-mono text-sm"
                   />
@@ -76,7 +75,7 @@ export default function Contact() {
                     id="email"
                     name="email"
                     type="email"
-                    placeholder="your@email.com"
+                    placeholder="votre@email.com"
                     required
                     className="bg-card border-border font-mono text-sm"
                   />
@@ -89,7 +88,7 @@ export default function Contact() {
                   <Textarea
                     id="message"
                     name="message"
-                    placeholder="Tell me about your project..."
+                    placeholder="Votre message..."
                     rows={6}
                     required
                     className="bg-card border-border font-mono text-sm resize-none"
@@ -101,7 +100,7 @@ export default function Contact() {
                     "Sending..."
                   ) : (
                     <>
-                      Send Message
+                      Me contacter
                       <Send className="ml-2 h-4 w-4" />
                     </>
                   )}
@@ -111,7 +110,7 @@ export default function Contact() {
 
             {/* Social Links */}
             <div>
-              <CodeDivider label="Connect" />
+              <CodeDivider label="Se connecter" />
               
               <div className="space-y-6">
                 {socialLinks.map((link) => (
@@ -137,13 +136,13 @@ export default function Contact() {
                 ))}
               </div>
 
-              {/* Availability */}
+              {/* Disponibilité */}
               <div className="mt-8 p-4 bg-card border border-border rounded-lg">
                 <p className="font-mono text-xs text-muted-foreground mb-2">
-                  <span className="text-primary">/*</span> Availability <span className="text-primary">*/</span>
+                  <span className="text-primary">/*</span> Disponibilité <span className="text-primary">*/</span>
                 </p>
                 <p className="text-sm text-foreground">
-                  Currently open to new opportunities and freelance projects.
+                  Actuellement ouvert aux nouvelles opportunités (stage - alterné, alternance) et aux projets freelance.
                 </p>
               </div>
             </div>

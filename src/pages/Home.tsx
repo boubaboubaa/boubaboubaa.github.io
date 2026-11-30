@@ -8,34 +8,22 @@ import { TypingCursor } from "@/components/ui/TypingCursor";
 import { ArrowRight } from "lucide-react";
 
 const featuredProjects = [
-  {
-    name: "Scalable Fintech Platform",
-    slug: "scalable-fintech-platform",
-    description: "Development of a scalable financial platform handling millions of transactions with real-time processing and robust security measures.",
-    stack: ["React", "TypeScript", "Node.js", "PostgreSQL"],
-    impact: "35% latency reduction, millions of users supported",
-  },
-  {
-    name: "Internal Design System",
-    slug: "internal-design-system",
-    description: "Creation of a robust design system enabling multiple teams to build consistent, accessible interfaces at scale.",
-    stack: ["React", "Storybook", "CSS-in-JS"],
-    impact: "40% increase in team productivity",
-  },
-  {
-    name: "Real-Time Analytics Dashboard",
-    slug: "real-time-analytics-dashboard",
-    description: "Real-time dashboard for instant decision-making with live data visualization and customizable metrics.",
-    stack: ["Next.js", "WebSockets", "D3.js"],
-    impact: "Instant insights for product and business teams",
-  },
-  {
-    name: "E-Commerce Microservices",
-    slug: "e-commerce-microservices-architecture",
-    description: "Complete microservices ecosystem for high-traffic e-commerce platform with event-driven architecture and automated scaling.",
-    stack: ["Go", "Kubernetes", "gRPC", "MongoDB"],
-    impact: "99.99% uptime, 10x throughput improvement",
-  },
+ {
+  name: "Laboratoire SOC : Wazuh SIEM/XDR",
+  slug: "laboratoire-soc-wazuh",
+  description: "Laboratoire de supervision et de détection d'attaques avec Wazuh, Suricata et pfSense.",
+  stack: ["Wazuh", "Suricata", "pfSense", "Sysmon"],
+  impact: "Brute force SSH simulé et détecté",
+},
+{
+  name: "Analyse du ransomware WannaCry",
+  slug: "analyse-ransomware-wannacry",
+  description: "Analyse statique et dynamique du malware WannaCry en environnement isolé.",
+  stack: ["ANY.RUN", "IDA Pro", "FLARE-VM", "Process Monitor"],
+  impact: "13 IOC extraits, mapping MITRE ATT&CK",
+},
+ 
+  
 ];
 
 export default function Home() {
@@ -46,28 +34,30 @@ export default function Home() {
         <div className="container">
           <div className="max-w-3xl opacity-0 animate-fade-in-up">
             {/* Code-style label */}
-            <CodeLabel className="mb-6">Senior Developer</CodeLabel>
+            <CodeLabel className="mb-6">Étudiant en cybersécurité</CodeLabel>
 
             {/* Headline with typing cursor */}
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight">
-              Hi, I'm Diego Ramirez.
+              Boubacar GUISSE.
               <br />
-              <span className="text-muted-foreground">I build reliable digital systems</span>
+              <span className="text-muted-foreground">Analyste SOC / Pentester web</span>
               <TypingCursor />
             </h1>
 
             {/* Subheadline */}
             <p className="text-lg text-muted-foreground mb-8 max-w-xl leading-relaxed opacity-0 animate-fade-in-up stagger-1">
-              A Mexico-based developer focused on building products that scale, perform, and deliver real impact. 
-              Working at the intersection of engineering, product, and design to turn 
-              complex problems into elegant solutions.
+              Étudiant en Master Cybersécurité basé à Paris, spécialisé en détection 
+              d'intrusions et en analyse de menaces. Je construis des laboratoires, 
+              analyse des malwares et surveille des environnements pour 
+              transformer des signaux bruités en alertes exploitables. 
+              À la croisée du réseau, des systèmes et de la sécurité défensive.
             </p>
 
             {/* CTA */}
             <div className="opacity-0 animate-fade-in-up stagger-2">
               <Button asChild size="lg" className="font-mono transition-transform hover:scale-105">
                 <Link to="/work">
-                  View Work
+                  Voir les projets
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
@@ -80,7 +70,7 @@ export default function Home() {
       <section className="py-20">
         <div className="container">
           <div className="opacity-0 animate-fade-in-up">
-            <CodeDivider label="Featured Work" />
+            <CodeDivider label="Mes projets" />
           </div>
 
           <div className="grid gap-6 md:grid-cols-2">
@@ -101,7 +91,7 @@ export default function Home() {
               className="inline-flex items-center font-mono text-sm text-muted-foreground hover:text-primary transition-colors link-underline"
             >
               <span className="text-primary mr-2">{"//"}</span>
-              View all projects
+              Voir tous les projets
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </div>

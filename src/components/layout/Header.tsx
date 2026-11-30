@@ -11,9 +11,9 @@ import {
 import { Button } from "@/components/ui/button";
 
 const navItems = [
-  { href: "/", label: "Home" },
-  { href: "/work", label: "Work" },
-  { href: "/about", label: "About" },
+  { href: "/", label: "Accueil" },
+  { href: "/work", label: "Projets" },
+  { href: "/about", label: "Profil" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -29,7 +29,7 @@ export function Header() {
           to="/" 
           className="font-mono text-sm font-medium text-primary hover:opacity-80 transition-opacity"
         >
-          {"<diego />"}
+          {"<bouba />"}
         </Link>
 
         {/* Desktop Navigation */}

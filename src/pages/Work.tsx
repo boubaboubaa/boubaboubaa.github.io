@@ -4,32 +4,25 @@ import { ProjectCard } from "@/components/ui/ProjectCard";
 
 const projects = [
   {
-    name: "Scalable Fintech Platform",
-    slug: "scalable-fintech-platform",
-    description: "Development of a scalable financial platform designed to handle millions of transactions with real-time processing capabilities. Built with a focus on security, reliability, and performance at scale.",
-    stack: ["React", "TypeScript", "Node.js", "PostgreSQL"],
-    impact: "35% latency reduction, support for millions of users",
+    name: "Laboratoire SOC : Wazuh SIEM/XDR",
+    slug: "laboratoire-soc-wazuh",
+    description: "Laboratoire de supervision et de détection d'attaques avec Wazuh, Suricata et pfSense.",
+    stack: ["Wazuh", "Suricata", "pfSense", "Sysmon"],
+    impact: "Brute force SSH simulé et détecté",
   },
   {
-    name: "Internal Design System",
-    slug: "internal-design-system",
-    description: "Creation of a comprehensive design system that enables multiple development teams to build consistent, accessible, and visually cohesive interfaces. Includes documentation, component library, and design tokens.",
-    stack: ["React", "Storybook", "CSS-in-JS", "TypeScript"],
-    impact: "40% increase in team productivity, improved visual consistency",
+    name: "Analyse du ransomware WannaCry",
+    slug: "analyse-ransomware-wannacry",
+    description: "Analyse statique et dynamique du malware WannaCry en environnement isolé.",
+    stack: ["ANY.RUN", "IDA Pro", "FLARE-VM", "Process Monitor"],
+    impact: "13 IOC extraits, mapping MITRE ATT&CK",
   },
   {
-    name: "Real-Time Analytics Dashboard",
-    slug: "real-time-analytics-dashboard",
-    description: "A real-time dashboard built for instant decision-making. Features live data visualization, customizable metrics, and seamless integration with multiple data sources for product and business intelligence.",
-    stack: ["Next.js", "WebSockets", "D3.js", "Redis"],
-    impact: "Instant insights for product and business teams",
-  },
-  {
-    name: "E-Commerce Microservices Architecture",
-    slug: "e-commerce-microservices-architecture",
-    description: "Complete microservices ecosystem for a high-traffic e-commerce platform. Features event-driven architecture, automated scaling, and distributed data management for maximum reliability and performance.",
-    stack: ["Go", "Kubernetes", "gRPC", "MongoDB"],
-    impact: "99.99% uptime, 10x throughput improvement",
+    name: "Audit d'une machine vulnérable (Metasploitable)",
+    slug: "audit-metasploitable",
+    description: "Audit d'une machine volontairement vulnérable : recherche et exploitation de failles avec Metasploit.",
+    stack: ["Metasploit", "searchsploit", "Exploit-DB"],
+    impact: "10 vulnérabilités identifiées et exploitées",
   },
 ];
 
@@ -41,17 +34,17 @@ export default function Work() {
           {/* Page Header */}
           <div className="max-w-2xl mb-12 opacity-0 animate-fade-in-up">
             <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Work
+              Projets
             </h1>
             <p className="text-muted-foreground leading-relaxed">
-              A selection of projects showcasing systems engineering, product development, 
-              and technical problem-solving. Each project represents real challenges solved 
-              with measurable impact.
+              Une sélection de projets de cybersécurité défensive : supervision et
+              détection, analyse de malwares et audit de vulnérabilités. Chaque projet
+              est détaillé dans sa propre page.
             </p>
           </div>
 
           <div className="opacity-0 animate-fade-in-up stagger-1">
-            <CodeDivider label="Projects" />
+            <CodeDivider label="Projets" />
           </div>
 
           {/* Projects Grid */}
