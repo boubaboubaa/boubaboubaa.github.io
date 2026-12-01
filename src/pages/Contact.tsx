@@ -8,6 +8,8 @@ import { Label } from "@/components/ui/label";
 import { Github, Linkedin, Mail, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/xljbqjdz";
+
 const socialLinks = [
   { href: "https://github.com/boubaboubaa", icon: Github, label: "GitHub", handle: "@boubaboubaa" },
   { href: "https://linkedin.com/in/boubacar-guisse/", icon: Linkedin, label: "LinkedIn", handle: "Boubacar GUISSE" },
@@ -20,18 +22,32 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
     setIsSubmitting(true);
-    
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    
-    toast({
-      title: "Message sent",
-      description: "Thanks for reaching out. I'll get back to you soon.",
-    });
-    
-    setIsSubmitting(false);
-    (e.target as HTMLFormElement).reset();
+
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      });
+
+      if (!response.ok) throw new Error("Erreur d'envoi");
+
+      toast({
+        title: "Message envoyé",
+        description: "Merci pour votre message, je vous répondrai rapidement.",
+      });
+      form.reset();
+    } catch {
+      toast({
+        title: "Échec de l'envoi",
+        description: "Veuillez réessayer ou m'écrire directement par email.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -56,12 +72,12 @@ export default function Contact() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="space-y-2">
                   <Label htmlFor="name" className="font-mono text-sm">
-                    <span className="text-primary">//</span> Name
+                    <span className="text-primary">//</span> Nom
                   </Label>
                   <Input
                     id="name"
                     name="name"
-                    placeholder="Votre Prénom" 
+                    placeholder="Votre prénom" 
                     required
                     className="bg-card border-border font-mono text-sm"
                   />
@@ -95,9 +111,18 @@ export default function Contact() {
                   />
                 </div>
 
+                {/* Champ anti-spam (piège à robots, invisible pour les humains) */}
+                <input
+                  type="text"
+                  name="_gotcha"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  className="hidden"
+                />
+
                 <Button type="submit" disabled={isSubmitting} className="font-mono">
                   {isSubmitting ? (
-                    "Sending..."
+                    "Envoi en cours..."
                   ) : (
                     <>
                       Me contacter
